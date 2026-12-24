@@ -341,3 +341,7 @@ For self-hosting documentation:
 - Update examples when API changes
 - Test all code examples work
 - Keep environment variable documentation in sync with actual defaults
+
+## Dates
+
+Write dates in full, such as 24 December 2026, so that readers everywhere read them the same way.
