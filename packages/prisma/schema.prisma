@@ -194,6 +194,7 @@ model Webhook {
   eventTriggers WebhookTriggerEvents[]
   /// Version 2 subscriptions, as dot-delimited event types such as `recipient.external_2fa_requested`.
   events        String[]               @default([])
+  description   String?
   secret        String?
   enabled       Boolean                @default(true)
   createdAt     DateTime               @default(now())
