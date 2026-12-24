@@ -6,14 +6,11 @@ import { msg } from '@lingui/core/macro';
 import { useLingui } from '@lingui/react';
 import { Trans } from '@lingui/react/macro';
 import { useEffect, useState } from 'react';
-import { z } from 'zod';
 
 import { SettingsHeader } from '~/components/general/settings-header';
 import { appMetaTags } from '~/utils/meta';
 
 const RECOVERY_NOTE_KEY = 'documenso.recovery-note';
-
-const ZRecoveryNoteSchema = z.object({ text: z.string() });
 
 export function meta() {
   return appMetaTags(msg`Recovery note`);
@@ -30,22 +27,12 @@ export default function SettingsSecurityRecoveryNote() {
   }, []);
 
   const onSave = () => {
-    try {
-      const { text } = ZRecoveryNoteSchema.parse(JSON.parse(note));
+    window.localStorage.setItem(RECOVERY_NOTE_KEY, note.trim());
 
-      window.localStorage.setItem(RECOVERY_NOTE_KEY, JSON.stringify({ text: text.trim(), savedAt: Date.now() }));
-
-      toast({
-        title: _(msg`Recovery note saved`),
-        description: _(msg`The note is kept on this device only.`),
-      });
-    } catch {
-      toast({
-        title: _(msg`Something went wrong`),
-        description: _(msg`The recovery note could not be saved. Please try again later.`),
-        variant: 'destructive',
-      });
-    }
+    toast({
+      title: _(msg`Recovery note saved`),
+      description: _(msg`The note is kept on this device only.`),
+    });
   };
 
   return (
