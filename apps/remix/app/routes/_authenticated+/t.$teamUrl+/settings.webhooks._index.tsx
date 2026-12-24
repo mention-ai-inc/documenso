@@ -188,7 +188,7 @@ const WebhookTableActionDropdown = ({ webhook }: { webhook: Webhook }) => {
           <DropdownMenuItem asChild onSelect={(e) => e.preventDefault()}>
             <div>
               <Trash2Icon className="mr-2 h-4 w-4" />
-              <Trans>Delete</Trans>
+              <Trans>Archive</Trans>
             </div>
           </DropdownMenuItem>
         </WebhookDeleteDialog>

@@ -11,7 +11,7 @@ export type DeleteWebhookByIdOptions = {
 };
 
 export const deleteWebhookById = async ({ id, userId, teamId }: DeleteWebhookByIdOptions) => {
-  return await prisma.webhook.delete({
+  return await prisma.webhook.update({
     where: {
       id,
       version: WEBHOOK_VERSION.V1,
@@ -20,6 +20,10 @@ export const deleteWebhookById = async ({ id, userId, teamId }: DeleteWebhookByI
         userId,
         roles: TEAM_MEMBER_ROLE_PERMISSIONS_MAP['MANAGE_TEAM'],
       }),
+    },
+    data: {
+      enabled: false,
+      archivedAt: new Date(),
     },
   });
 };

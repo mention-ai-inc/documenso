@@ -23,6 +23,7 @@ export const getWebhooksByTeamId = async (teamId: number, userId: number) => {
     where: {
       teamId,
       version: WEBHOOK_VERSION.V1,
+      archivedAt: null,
     },
     orderBy: {
       createdAt: 'desc',
