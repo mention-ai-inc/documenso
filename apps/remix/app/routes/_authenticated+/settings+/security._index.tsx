@@ -131,24 +131,6 @@ export default function SettingsSecurity({ loaderData }: Route.ComponentProps) {
       <Alert className="mt-6 flex flex-col justify-between p-6 sm:flex-row sm:items-center" variant="neutral">
         <div className="mr-4 mb-4 sm:mb-0">
           <AlertTitle>
-            <Trans>Recent activity</Trans>
-          </AlertTitle>
-
-          <AlertDescription className="mr-2">
-            <Trans>View all recent security activity related to your account.</Trans>
-          </AlertDescription>
-        </div>
-
-        <Button asChild variant="outline" className="bg-background">
-          <Link to="/settings/security/activity">
-            <Trans>View activity</Trans>
-          </Link>
-        </Button>
-      </Alert>
-
-      <Alert className="mt-6 flex flex-col justify-between p-6 sm:flex-row sm:items-center" variant="neutral">
-        <div className="mr-4 mb-4 sm:mb-0">
-          <AlertTitle>
             <Trans>Active sessions</Trans>
           </AlertTitle>
 
@@ -178,6 +160,24 @@ export default function SettingsSecurity({ loaderData }: Route.ComponentProps) {
         <Button asChild variant="outline" className="bg-background">
           <Link to="/settings/security/linked-accounts">
             <Trans>Manage linked accounts</Trans>
+          </Link>
+        </Button>
+      </Alert>
+
+      <Alert className="mt-6 flex flex-col justify-between p-6 sm:flex-row sm:items-center" variant="neutral">
+        <div className="mr-4 mb-4 sm:mb-0">
+          <AlertTitle>
+            <Trans>Recovery note</Trans>
+          </AlertTitle>
+
+          <AlertDescription className="mr-2">
+            <Trans>Keep a note on this device of where your recovery codes are stored.</Trans>
+          </AlertDescription>
+        </div>
+
+        <Button asChild variant="outline" className="bg-background">
+          <Link to="/settings/security/recovery-note">
+            <Trans>Write a recovery note</Trans>
           </Link>
         </Button>
       </Alert>
