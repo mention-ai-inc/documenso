@@ -95,7 +95,7 @@ export const WebhookCreateDialog = ({ trigger, ...props }: WebhookCreateDialogPr
       <DialogTrigger onClick={(e) => e.stopPropagation()} asChild>
         {trigger ?? (
           <Button className="flex-shrink-0">
-            <Trans>Create Webhook</Trans>
+            <Trans>Add webhook</Trans>
           </Button>
         )}
       </DialogTrigger>
@@ -103,7 +103,7 @@ export const WebhookCreateDialog = ({ trigger, ...props }: WebhookCreateDialogPr
       <DialogContent className="max-w-lg" position="center">
         <DialogHeader>
           <DialogTitle>
-            <Trans>Create webhook</Trans>
+            <Trans>Add webhook</Trans>
           </DialogTitle>
           <DialogDescription>
             <Trans>On this page, you can create a new webhook.</Trans>
